@@ -6,7 +6,6 @@ import glob
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ---------------------------------------------------------- paths and settings
 
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fig_dir = os.path.join(base_dir, "figures")
@@ -17,7 +16,6 @@ k_B = 8.617333e-5       # eV/K
 t_transient = 1000.0    # fs, discarded when averaging T
 t_total = 5000.0        # fs, run length
 
-# Consistent plotting settings
 plt.rcParams.update({
     "font.size": 11,
     "axes.labelsize": 12,
@@ -68,7 +66,6 @@ runs.sort(key=lambda r: r["dt"])
 by_dt = {r["dt"]: r for r in runs}
 
 
-# ---------------------------------------------------------- statistics
 
 for r in runs:
 
@@ -113,9 +110,7 @@ for r in runs:
     )
 
 
-# ==========================================================
-# FIGURE 1-3: ENERGY CONSERVATION REGIMES
-# ==========================================================
+# energy conservation regimes
 
 regimes = [
     (
@@ -184,9 +179,7 @@ for filename, title, dts_here, ylim in regimes:
     plt.close(fig)
 
 
-# ==========================================================
-# FIGURE 4: SCALING OF std(E_tot) WITH TIMESTEP
-# ==========================================================
+# scaling of fluctuations with time-step
 
 good = [r for r in runs if not r["exploded"]]
 
@@ -264,9 +257,7 @@ fig.savefig(
 plt.close(fig)
 
 
-# ==========================================================
-# FIGURE 5: MEAN TEMPERATURE VERSUS TIMESTEP
-# ==========================================================
+# mean temp vs time-step (not in report, table used instead)
 
 fig, ax = plt.subplots(figsize=(7, 4.5))
 
